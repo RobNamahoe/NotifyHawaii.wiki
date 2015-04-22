@@ -60,3 +60,9 @@ This package also contains a NewsServices class. This class provides a single `e
 
 ### How it all fits together
 Each user is associated with a list of News Service subscriptions. Each subscription corresponds to the retrieval of specific types of articles from a set of newspaper websites. Classes in the NewsServices package implement the retrieval of news articles from these sites by using the Jaunt Webscraping Automation Tool. As pages are scraped, we identify the url, title, and summary of each article and create a corresponding NewsArticle object. These objects are used to generate the content of notifications. Sending of notifications are managed by the classes in the Communication package. 
+
+### Summary
+Thank you for your interest in the Notify Hawai'i web application!<br><br>
+Source code can be accessed at our Github Page [here](http://robnamahoe.github.io/NotifyHawaii/).<br>
+A running instance of the application on Heroku can be found [here](http://www.notifyhawaii.com/).<br>
+And if you have any questions or comments, our contact information is [here](https://github.com/RobNamahoe/NotifyHawaii/wiki/Contact-Us).
