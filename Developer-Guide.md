@@ -31,7 +31,34 @@ Deploying the web application to Heroku is fairly simple. Here are the steps:<br
 4. After a few minutes, the application will be deployed to Heroku and the url will be printed to the console.
 
 ### Application Code
-The Notify Hawai'i application code is divided into three main packages: controllers, models, and views. The views package contains the code that generates the HTML for each page in the application. Since this is its only purpose  and specific to the function you are building, we won't discuss it here.
+The Notify Hawai'i application code is divided into three main packages: controllers, models, and views. 
+
+#### Views
+The views package contains the code that generates the HTML for each page in the application. Since this is its only purpose  and specific to the function you are building, we won't discuss it here.
+
+#### Models
+As can be guessed by its name, the models package holds the application's Model data or, in other words, the internal representation of the data. Currently there are two main classes implemented in this package, User and NewsArticle, as well as their supporting in-memory database classes. We will describe each of the main classes here:
+
+**User Class:** The user class is the internal representation of each user of the application. Each user instance is associated with a first name, last name, email address, cellphone number and service provider. Currently, users can only be added to the database of users on application start up as the new user registration function has not yet been implemented. 
+
+**UserDB Class:** An in-memory database to store registered users of the application. This class allows for the adding, removing and editing of user information.
+
+**NewsArticle:** The NewsArticle class is the internal representation of a single news article/story. Each instance of this class is associated with the url, title, and summary of the article. This class provides methods for retrieving the article data formatted for delivery in HTML or simple text.
+
+**NewsServicesSubscription:** A simple class to keep track of News Subscription data. Each user is associated with a single instance of this class.
+
+**NewsServiceSubscriptionDB:** An in-memory database that associates users with their News Service subscriptions.
+
+#### Controllers
+Controllers are classes which implement the actions that can be performed on the data model. There are currently two separate packages that fall into this category: Communication and NewsServices. 
+
+In the **Communication** package we've implemented the classes and methods used to send email and text messages to a user. To use this function, simply call the send method of either the Email or TextMessage class and pass it the users email address or cellphone number, the subject line, and the message content. The rest is taken care of through the use of Apache Commons Email and JavaMail API calls.
+
+The **NewsServices** package contains the classes that implement the functions specific to the scraping of news articles from newspaper websites. There are currently three sites from which we pull data; the Honolulu Star Advertiser, the Maui News, and Civil Beat; and each is associated with its own class. The reason for this is because the method of scraping data varies from one site to the next and must be built to accommodate the specific structure of each page. 
+
+
+
+
 
 
 
