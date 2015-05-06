@@ -7,6 +7,7 @@ Notify Hawai'i was built on the Play for Java Web Application Framework and depl
 * [Play Framework Version 2.3.8](https://www.playframework.com/download)
 * [Git](http://git-scm.com/downloads)
 * [Heroku Toolbelt](https://www.heroku.com/home)
+* [PostgreSQL](http://www.postgresql.org/)
 
 This application also utilizes 3rd party APIs to implement several functions. These dependencies are kept in the `/lib/` directory and are included in the archive file available in our repository. Current dependencies are listed below:<br>
 * [Apache Commons Email](https://commons.apache.org/proper/commons-email/download_email.cgi)<br>
@@ -14,14 +15,28 @@ This application also utilizes 3rd party APIs to implement several functions. Th
 * [Jaunt Web Scraping & Automation Tool](http://jaunt-api.com/)
 
 ### Installing, Testing, and Running the Application
-1. Navigate to our [repository on Github](http://robnamahoe.github.io/NotifyHawaii/). Download and extract your preferred archive file. 
-2. Open a new terminal window and `cd` into the new directory.
-3. Although it is not necessary, it is a good idea to run the integration tests now to ensure you're beginning with the code in a valid state. Integration tests are executed from the terminal with the `activator test` command.
-4. Run the application with the `activator run` command. 
-5. Open your browser and navigate to `http://localhost:9000/` to see the running application.
-6. Press `Ctrl+D` in the terminal window to exit the application. 
+1. Create a new local PostgreSQL database file. 
+ * Open a new terminal window and run psql. 
+ * Create a new database file named "notify-hawaii" by executing the following command:<br> `CREATE DATABASE notify-hawaii;`
+ * It is important that the database file is named correctly. If it is not, the application will not run.
+ * Check that the database has been successfully built with the `\l` command.
+2. Navigate to our [repository on Github](http://robnamahoe.github.io/NotifyHawaii/). Download and extract your preferred archive file. 
+3. Once the database is created Open a new terminal window and `cd` into the new directory.
+4. Although it is not necessary, it is a good idea to run the integration tests now to ensure you're beginning with the code in a valid state. Integration tests are executed from the terminal with the `activator test` command.
+5. Run the application with the `activator run` command. 
+6. Open your browser and navigate to `http://localhost:9000/` to see the running application.
+7. Press `Ctrl+D` in the terminal window to exit the application. 
 
 Note: The application is not currently configured to persist data to a backend database, therefore, all information entered into the system will be lost when the application is terminated.
+
+### Authentication and Authorization
+Authentication and Authorization has been implemented using the [play-example-login](http://ics-software-engineering.github.io/play-example-login/) github project by [Dr. Phillip Johnson](https://github.com/ics-software-engineering). While it is an effective approach to securing the application, there are several shortcomings including:
+* Credentials are sent via http, not https.
+* Credentials are stored in the database as string values.
+* Account validation with email confirmations are not supported.
+* Unable to login with 3rd party credentials (i.e. Google, Facebook, Linked-in, etc).
+
+Despite these issues, we feel that this approach provides the services we require although we may consider moving to a more robust method such as [play-authenticate](http://joscha.github.io/play-authenticate/) in the future.
 
 ### Deploying to Heroku
 Deploying the web application to Heroku is fairly simple. Here are the steps:<br>
